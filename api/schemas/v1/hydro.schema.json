@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seaforge.local/api/schemas/v1/hydro.schema.json",
+  "title": "SeaForge Hydrostatics API v1",
+  "type": "object",
+  "definitions": {
+    "HydrostaticsRequestV1": {
+      "type": "object",
+      "required": ["apiVersion", "params"],
+      "properties": {
+        "apiVersion": { "const": "v1" },
+        "params": { "$ref": "hull.schema.json#/definitions/HullParamsV1" }
+      },
+      "additionalProperties": false
+    },
+    "HydroResultV1": {
+      "type": "object",
+      "required": [
+        "submergedVolume",
+        "buoyancyForce",
+        "estimatedWaterline",
+        "centerOfBuoyancy",
+        "status"
+      ],
+      "properties": {
+        "submergedVolume": { "type": "number", "minimum": 0 },
+        "buoyancyForce": { "type": "number", "minimum": 0 },
+        "estimatedWaterline": { "type": "number", "minimum": 0 },
+        "centerOfBuoyancy": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "status": { "enum": ["floats", "sinks"] }
+      },
+      "additionalProperties": false
+    },
+    "HydrostaticsResponseV1": {
+      "type": "object",
+      "required": ["apiVersion", "result"],
+      "properties": {
+        "apiVersion": { "const": "v1" },
+        "result": { "$ref": "#/definitions/HydroResultV1" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

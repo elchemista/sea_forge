@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seaforge.local/api/schemas/v1/mesh.schema.json",
+  "title": "SeaForge Mesh API v1",
+  "type": "object",
+  "definitions": {
+    "MeshDataV1": {
+      "type": "object",
+      "required": ["vertices", "indices"],
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3
+        },
+        "indices": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 3
+        },
+        "normals": {
+          "type": "array",
+          "items": { "type": "number" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "GenerateHullResponseV1": {
+      "type": "object",
+      "required": ["apiVersion", "mesh"],
+      "properties": {
+        "apiVersion": { "const": "v1" },
+        "mesh": { "$ref": "#/definitions/MeshDataV1" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

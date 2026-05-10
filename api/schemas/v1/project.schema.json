@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seaforge.local/api/schemas/v1/project.schema.json",
+  "title": "SeaForge Project API v1",
+  "type": "object",
+  "required": ["apiVersion", "name", "hull"],
+  "properties": {
+    "apiVersion": { "const": "v1" },
+    "name": { "type": "string", "minLength": 1 },
+    "hull": { "$ref": "hull.schema.json#/definitions/HullParamsV1" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seaforge.local/api/schemas/v1/hull.schema.json",
+  "title": "SeaForge Hull API v1",
+  "type": "object",
+  "definitions": {
+    "HullParamsV1": {
+      "type": "object",
+      "required": [
+        "length",
+        "beam",
+        "draft",
+        "height",
+        "bowSharpness",
+        "sternWidth",
+        "roundness",
+        "stations",
+        "weightKg",
+        "waterDensity"
+      ],
+      "properties": {
+        "length": { "type": "number", "exclusiveMinimum": 0 },
+        "beam": { "type": "number", "exclusiveMinimum": 0 },
+        "draft": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "bowSharpness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sternWidth": { "type": "number", "exclusiveMinimum": 0 },
+        "roundness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stations": { "type": "integer", "minimum": 4, "maximum": 96 },
+        "weightKg": { "type": "number", "minimum": 0 },
+        "waterDensity": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "GenerateHullRequestV1": {
+      "type": "object",
+      "required": ["apiVersion", "params"],
+      "properties": {
+        "apiVersion": { "const": "v1" },
+        "params": { "$ref": "#/definitions/HullParamsV1" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

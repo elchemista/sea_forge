@@ -1,0 +1,268 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #edf3ef;
+  background-color: #151817;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1024px;
+  min-height: 680px;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+#app,
+.editor {
+  width: 100vw;
+  height: 100vh;
+}
+
+.editor {
+  display: flex;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 320px;
+  grid-template-rows: 56px minmax(0, 1fr);
+  background: #151817;
+}
+
+.top-toolbar {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 14px;
+  border-bottom: 1px solid #2c312f;
+  background: #1f2321;
+}
+
+.brand,
+.toolbar-actions,
+.bridge-note {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  min-width: 190px;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e4b66f;
+  border-top-color: #5ec7b5;
+  transform: rotate(45deg);
+}
+
+.toolbar-actions {
+  flex: 1;
+  gap: 8px;
+}
+
+.bridge-note {
+  height: 28px;
+  padding: 0 10px;
+  color: #b5c4be;
+  border: 1px solid #3a403d;
+  background: #181b1a;
+  font-size: 12px;
+}
+
+.tool-button,
+.primary-button,
+.panel-action {
+  min-height: 32px;
+  border: 1px solid #3a403d;
+  color: #edf3ef;
+  background: #272c2a;
+}
+
+.tool-button,
+.primary-button {
+  padding: 0 12px;
+}
+
+.tool-button.active,
+.primary-button {
+  border-color: #5ec7b5;
+  background: #1e3f3a;
+}
+
+.primary-button {
+  margin-left: 8px;
+  color: #f9fff9;
+}
+
+.left-panel,
+.right-panel {
+  min-height: 0;
+  overflow: auto;
+  background: #1b1f1d;
+}
+
+.left-panel {
+  grid-column: 1;
+  grid-row: 2;
+  border-right: 1px solid #2c312f;
+}
+
+.right-panel {
+  grid-column: 3;
+  grid-row: 2;
+  border-left: 1px solid #2c312f;
+}
+
+.viewport-panel {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.viewport canvas {
+  display: block;
+}
+
+.viewport-status {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  top: 14px;
+  min-width: 164px;
+  padding: 7px 10px;
+  color: #dbe8e2;
+  border: 1px solid #3a403d;
+  background: rgba(24, 27, 26, 0.84);
+  font-size: 12px;
+}
+
+.panel-section {
+  padding: 16px;
+  border-bottom: 1px solid #2c312f;
+}
+
+.panel-section h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.compact-copy {
+  margin: 0;
+  color: #aebbb5;
+  font-size: 13px;
+}
+
+.panel-action {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.panel-action.muted {
+  color: #7f8b86;
+  background: #202522;
+}
+
+.field-stack {
+  display: grid;
+  gap: 13px;
+}
+
+.number-field {
+  display: grid;
+  gap: 7px;
+  color: #d6e0db;
+  font-size: 13px;
+}
+
+.field-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px;
+  gap: 8px;
+  align-items: center;
+}
+
+.field-controls input[type="range"] {
+  width: 100%;
+  accent-color: #5ec7b5;
+}
+
+.field-controls input[type="number"] {
+  width: 78px;
+  min-height: 30px;
+  padding: 4px 6px;
+  color: #edf3ef;
+  border: 1px solid #3a403d;
+  background: #141716;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  margin: 0;
+  color: #c8d5cf;
+  font-size: 13px;
+}
+
+.metrics dt {
+  color: #96a49e;
+}
+
+.metrics dd {
+  margin: 0;
+  text-align: right;
+}
+
+.metrics .floats {
+  color: #79d3ad;
+  text-transform: capitalize;
+}
+
+.metrics .sinks {
+  color: #ff9a83;
+  text-transform: capitalize;
+}
